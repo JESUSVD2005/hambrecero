@@ -1,0 +1,389 @@
+/* =========================================
+   1. RESET Y CONFIGURACIÓN GENERAL
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f9fbf9;
+    color: #333;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   2. NAVEGACIÓN Y HEADER (Global)
+   ========================================= */
+.header {
+    background: #ffffff;
+    padding: 20px 0;
+    border-bottom: 3px solid #4caf50;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.titulo-con-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    width: 80px;
+    height: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.logo:hover { transform: rotate(5deg) scale(1.1); }
+
+.titulo-texto h1 {
+    font-size: 2.2rem;
+    color: #1b5e20;
+    letter-spacing: -1px;
+    margin-bottom: -5px;
+}
+
+.titulo-texto p {
+    color: #66bb6a;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav {
+    background: #1b5e20;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+nav a {
+    color: #e8f5e9;
+    padding: 18px 25px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background: #2e7d32;
+    color: #ffffff;
+}
+
+/* =========================================
+   3. SECCIONES DE INICIO (Hero, Modelo, Ejes)
+   ========================================= */
+.hero {
+    padding: 120px 20px;
+    background: linear-gradient(135deg, rgba(27, 94, 32, 0.8), rgba(76, 175, 80, 0.8)),
+                url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+}
+
+.hero h2 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; }
+
+/* --- ESTILOS DE BOTONES --- */
+button, .btn-link {
+    background: #62db60;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+button:hover { background: #4caf50; transform: translateY(-3px); }
+
+/* =========================================
+   ESTILO MEJORADO (SIN !IMPORTANT)
+   ========================================= */
+
+/* Aumentamos la especificidad usando el padre .hero */
+.hero .boton-encuesta {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #5ce65c;
+    color: #ffffff; /* Ya no necesita !important */
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 30px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    margin-top: 25px;
+}
+
+/* Estado Hover corregido */
+.hero .boton-encuesta:hover {
+    background-color: #ffffff;
+    color: #1b5e20; /* Ya no necesita !important */
+    border-color: #1b5e20;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #83ff7e;
+}
+
+/* --- SECCIÓN: ¿QUÉ ES HAMBRE CERO? --- */
+.contenido {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.intro-text {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.definicion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.definicion-item {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border-top: 4px solid #62db60;
+    text-align: left;
+}
+
+.definicion-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.definicion-item i {
+    color: #1b5e20;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.definicion-item h3 {
+    color: #1b5e20;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.modelo-estrategia {
+    background-color: #2d572c;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.pilares-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.pilar-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 350px;
+}
+
+.pilar-card .img-container {
+    border: 6px solid #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.ejes-transversales {
+    background-color: #62db60;
+    color: white;
+    padding: 100px 20px;
+}
+
+.ejes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+/* =========================================
+   4. FORMULARIOS (Página Donar)
+   ========================================= */
+.form-estilizado {
+    max-width: 550px;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.input-group { margin-bottom: 20px; display: flex; flex-direction: column; }
+.input-group label { font-weight: 600; color: #1b5e20; margin-bottom: 8px; }
+
+input, select {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+input:focus { border-color: #4caf50; outline: none; }
+
+/* =========================================
+   5. ESTRUCTURA (Comités)
+   ========================================= */
+.principal-comite {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    margin: 40px auto;
+    text-align: center;
+    border-top: 6px solid #1b5e20;
+}
+
+.comites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.comite {
+    background: #2e7d32;
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.comite i { font-size: 2.5rem; margin-bottom: 15px; color: #a5d6a7; }
+
+/* =========================================
+   6. ANTECEDENTES (Timeline)
+   ========================================= */
+.timeline {
+    max-width: 800px;
+    margin: 50px auto;
+    border-left: 4px solid #4caf50;
+    padding-left: 40px;
+    position: relative;
+}
+
+.timeline-item { margin-bottom: 40px; position: relative; text-align: left; }
+
+.time-icon {
+    position: absolute; left: -59px; top: 0;
+    background: #1b5e20; color: white;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* =========================================
+   7. COMEMOS TODOS (Resultados y Aliados)
+   ========================================= */
+.impacto-resumen {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 50px auto 100px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: white;
+    width: 250px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    border-bottom: 4px solid #62db60;
+}
+
+.stat-card i { font-size: 2.5rem; color: #1b5e20; margin-bottom: 10px; }
+
+.aliado-card {
+    background: #f1f8f1;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 6px solid #62db60;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   8. FOOTER Y EXTRAS
+   ========================================= */
+.footer {
+    background: #154218;
+    color: #a5d6a7;
+    padding: 60px 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.redes a {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    width: 45px; height: 45px; line-height: 45px;
+    border-radius: 50%;
+    margin: 0 8px;
+    color: white;
+    transition: 0.3s;
+}
+
+.redes a:hover { background: #62db60; transform: translateY(-5px); }
+
+.volver {
+    display: inline-block;
+    margin: 20px 0;
+    text-decoration: none;
+    color: #1b5e20;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .ejes-grid, .pilares-grid { grid-template-columns: 1fr; }
+    .hero h2 { font-size: 2.2rem; }
+    .timeline { margin-left: 20px; }
+    .definicion-grid { grid-template-columns: 1fr; }
+}

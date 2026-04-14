@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donar | Hambre Cero</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script type="module">
+    import { initializeApp } from "firebase/app";
+    import { getDatabase, ref, push, set } from "firebase/analytics";
+
+    // Tu configuración actual
+    const firebaseConfig = {
+        apiKey: "AIzaSyAy2GuilvbX4hyhNWJamuxSRMTWWBCEu2Q",
+        authDomain: "hambrecero-7d238.firebaseapp.com",
+        databaseURL: "https://console.firebase.google.com/u/0/project/hambrecero-73705/database/hambrecero-73705-default-rtdb/data/~2F?hl=es-419", // URL de tu captura
+        projectId: "hambrecero-7d238",
+        storageBucket: "hambrecero-7d238.firebasestorage.app",
+        messagingSenderId: "880397616976",
+        appId: "1:880397616976:web:9303e59cd287175b69ce55"
+    };
+
+    // Inicializar Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    window.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("formDonacion");
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const btn = form.querySelector("button");
+            btn.innerText = "Procesando...";
+            btn.disabled = true;
+
+            const nuevaDonacionRef = ref(db, 'donaciones');
+            const nuevaDonacionPostRef = push(nuevaDonacionRef);
+
+            const datos = {
+                nombre: document.getElementById("nombre").value,
+                correo: document.getElementById("correo").value,
+                monto: parseFloat(document.getElementById("monto").value),
+                tipo: document.getElementById("tipo").value,
+                fecha: new Date().toISOString()
+            };
+
+            try {
+                await set(nuevaDonacionPostRef, datos);
+                alert("✅ ¡Donación registrada en la base de datos!");
+                form.reset();
+            } catch (error) {
+                console.error("Error:", error);
+                alert("❌ Error al conectar con Firebase.");
+            } finally {
+                btn.innerText = "Confirmar Donación";
+                btn.disabled = false;
+            }
+        });
+    });
+</script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="titulo-con-logo">
+        <img src="https://i.pinimg.com/474x/53/77/02/537702d0260aecc2449e78f12022fea8.jpg" class="logo">
+        <div class="titulo-texto">
+            <h1>Hambre Cero</h1>
+            <p>Donaciones</p>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="Inicio.html">Inicio</a>
+    <a href="Donar.html">Donar</a>
+    <a href="Estructura.html">Estructura</a>
+    <a href="Antecedentes.html">Antecedentes</a>
+    <a href="ComemosTodos.html">Comemos Todos</a>
+</nav>
+
+<section class="contenido">
+    <h2>Apoya nuestra causa</h2>
+    <p>Cada pequeña aportación se traduce en un plato de comida para quien más lo necesita.</p>
+
+    <form id="formDonacion" class="form-estilizado">
+        <div class="input-group">
+            <label for="nombre">Nombre Completo</label>
+            <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
+        </div>
+
+        <div class="input-group">
+            <label for="correo">Correo Electrónico</label>
+            <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
+        </div>
+
+        <div class="input-group">
+            <label for="monto">Monto de aportación (MXN)</label>
+            <input type="number" id="monto" placeholder="0.00" min="1" required>
+        </div>
+
+        <div class="input-group">
+            <label for="tipo">¿Qué tipo de apoyo brindarás?</label>
+            <select id="tipo" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="Alimentos">Donación de Alimentos</option>
+                <option value="Económica">Donación Económica</option>
+                <option value="Voluntariado">Ser Voluntario</option>
+            </select>
+        </div>
+
+        <button type="submit">Confirmar Donación</button>
+    </form>
+</section>
+
+<footer class="footer">
+    <p>© 2026 Hambre Cero | Unidos por una alimentación digna</p>
+</footer>
+
+</body>
+</html>
